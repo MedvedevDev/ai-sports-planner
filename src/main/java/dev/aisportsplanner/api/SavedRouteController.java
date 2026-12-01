@@ -3,6 +3,7 @@ package dev.aisportsplanner.api;
 import dev.aisportsplanner.service.SavedRouteService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,4 +52,12 @@ public class SavedRouteController {
     ) {
         return savedRouteService.updateName(id, request.name());
     }
+
+    // Deletes saved route and responses with 204 No Content
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT) 
+    public void deleteById(@PathVariable  Long id) {
+        savedRouteService.deleteById(id);
+    }
+
 }

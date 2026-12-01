@@ -58,6 +58,15 @@ public class SavedRouteService {
         return saveRouteResponse(updatedEntity);
      }
 
+    // Deletes a saved route and removes it from the database
+    public void deleteById(Long id) {
+        SavedRouteEntity entity = savedRouteRepository.findById(id)
+            .orElseThrow(() -> new SavedRouteNotFoundException(id));
+
+        savedRouteRepository.delete(entity);
+    }
+
+
     // Copies the public route details from a database entity into a response DTO
      private SavedRouteResponse saveRouteResponse(SavedRouteEntity entity){
         return new SavedRouteResponse(
