@@ -8,3 +8,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
+
+graphhopper:
+  api-key: ${GRAPHHOPPER_API_KEY}
+    
